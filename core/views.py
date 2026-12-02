@@ -110,3 +110,150 @@ def rejeitar_foto(request, id):
     messages.success(request, 'Foto rejeitada com sucesso!')
 
     return redirect('gerenciar_fotos')
+
+
+@user_passes_test(administrador, login_url='/admin/login/')
+def painel_admin(request):
+
+    total_especies = Especie.objects.count()
+    total_fotos = FotoAluno.objects.count()
+    fotos_pendentes = FotoAluno.objects.filter(
+        aprovada=False
+    ).count()
+
+    return render(
+        request,
+        'core/gerenciamento(adm)/inicial.html',
+        {
+            'total_especies': total_especies,
+            'total_fotos': total_fotos,
+            'fotos_pendentes': fotos_pendentes,
+        }
+    )
+
+
+# =====================================
+# READ - LISTAR ESPÉCIES
+# =====================================
+
+@user_passes_test(administrador, login_url='/admin/login/')
+def listar_especies(request):
+
+    pesquisa = request.GET.get('pesquisa', '')
+
+    especies = Especie.objects.all().order_by('nome')
+
+    if pesquisa:
+        especies = especies.filter(nome__icontains=pesquisa)
+
+    return render(
+        request,
+        'core/gerenciamento(adm)/listar.html',
+        {
+            'especies': especies,
+            'pesquisa': pesquisa,
+        }
+    )
+
+
+# =====================================
+# CREATE - CADASTRAR ESPÉCIE
+# =====================================
+
+@user_passes_test(administrador, login_url='/admin/login/')
+def cadastrar_especie(request):
+
+    if request.method == 'POST':
+        form = EspecieForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            especie = form.save(commit=False)
+
+            base_slug = slugify(especie.nome) or 'especie'
+            slug = base_slug
+            contador = 1
+
+            while Especie.objects.filter(slug=slug).exists():
+                slug = f'{base_slug}-{contador}'
+                contador += 1
+
+            especie.slug = slug
+            especie.save()
+
+            messages.success(request, 'Espécie cadastrada com sucesso!')
+            return redirect('listar_especies')
+
+    else:
+        form = EspecieForm()
+
+    return render(
+        request,
+        'core/gerenciamento(adm)/cadastrar.html',
+        {'form': form}
+    )
+
+
+# =====================================
+# UPDATE - EDITAR ESPÉCIE
+# =====================================
+
+@user_passes_test(administrador, login_url='/admin/login/')
+def editar_especie(request, id):
+
+    especie = Especie.objects.filter(id=id).first()
+
+    if especie is None:
+        messages.error(request, 'Espécie não encontrada!')
+        return redirect('listar_especies')
+
+    if request.method == 'POST':
+        form = EspecieForm(
+            request.POST,
+            request.FILES,
+            instance=especie
+        )
+
+        if form.is_valid():
+            especie = form.save(commit=False)
+
+            base_slug = slugify(especie.nome) or 'especie'
+            slug = base_slug
+            contador = 1
+
+            while Especie.objects.filter(
+                slug=slug
+            ).exclude(id=especie.id).exists():
+                slug = f'{base_slug}-{contador}'
+                contador += 1
+
+            especie.slug = slug
+            especie.save()
+
+            messages.success(request, 'Espécie atualizada com sucesso!')
+            return redirect('listar_especies')
+
+    else:
+        form = EspecieForm(instance=especie)
+
+    return render(
+        request,
+        'core/gerenciamento(adm)/editar.html',
+        {
+            'form': form,
+            'especie': especie,
+        }
+    )
+
+@user_passes_test(administrador, login_url='/admin/login/')
+def excluir_especie(request, id):
+    especie = Especie.objects.filter(id=id).first()
+    if especie is None:
+        messages.error(request, 'Espécie não encontrada!')
+        return redirect('listar_especies')
+
+    if request.method == 'POST':
+        nome = especie.nome
+        especie.delete()
+        messages.success(request,f'A espécie {nome} foi excluída com sucesso!')
+        return redirect('listar_especies')
+    return render(request,'core/gerenciamento(adm)/excluir.html',{'especie': especie})

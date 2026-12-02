@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cadastrar espécie | FloraIF{% endblock %}
+
+{% block content %}
+
+<main class="adm-page">
+
+    <section class="adm-header">
+        <div>
+            <span class="adm-eyebrow">GERENCIAMENTO</span>
+            <h1>Cadastrar espécie</h1>
+            <p>Adicione uma nova espécie ao catálogo do Flora do IFRN.</p>
+        </div>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="adm-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="adm-form-section">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="adm-form">
+
+                <div class="adm-form-group">
+                    <label for="{{ form.nome.id_for_label }}">
+                        Nome da espécie
+                    </label>
+                    {{ form.nome }}
+                    {{ form.nome.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.nome_cientifico.id_for_label }}">
+                        Nome científico
+                    </label>
+                    {{ form.nome_cientifico }}
+                    {{ form.nome_cientifico.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.origem.id_for_label }}">
+                        Origem
+                    </label>
+                    {{ form.origem }}
+                    {{ form.origem.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.quantidade.id_for_label }}">
+                        Quantidade
+                    </label>
+                    {{ form.quantidade }}
+                    {{ form.quantidade.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.foto.id_for_label }}">
+                        Fotografia da espécie
+                    </label>
+                    {{ form.foto }}
+                    {{ form.foto.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.descricao.id_for_label }}">
+                        Descrição
+                    </label>
+                    {{ form.descricao }}
+                    {{ form.descricao.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.curiosidades.id_for_label }}">
+                        Curiosidades
+                    </label>
+                    {{ form.curiosidades }}
+                    {{ form.curiosidades.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.utilidades.id_for_label }}">
+                        Utilidades
+                    </label>
+                    {{ form.utilidades }}
+                    {{ form.utilidades.errors }}
+                </div>
+
+            </div>
+
+            <div class="adm-form-actions">
+
+                <button type="submit" class="adm-btn-primary">
+                    Cadastrar espécie
+                </button>
+
+                <a href="{% url 'listar_especies' %}" class="adm-back">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
