@@ -30,6 +30,23 @@
         {% endfor %}
     {% endif %}
 
+    <form method="GET" class="adm-search">
+
+    <input
+        type="text"
+        name="pesquisa"
+        placeholder="Pesquisar espécie pelo nome..."
+        value="{{ pesquisa }}"
+    >
+
+    <button type="submit">
+        Pesquisar
+    </button>
+        <a href="{% url 'listar_especies' %}">
+            Limpar pesquisa
+        </a>
+    </form>
+
     <!-- LISTAGEM -->
     <section class="adm-list-section">
 
@@ -75,7 +92,7 @@
                                 Editar
                             </a>
 
-                            <a href="{% url 'excluir_especie' especie.id %}"
+                                <a href="{% url 'excluir_especie' especie.id %}"
                                class="adm-btn-delete">
                                 Excluir
                             </a>
@@ -105,7 +122,7 @@
 
     </section>
 
-    <a href="{% url 'adm' %}" class="adm-back">
+    <a href="{% url 'painel_admin' %}" class="adm-back">
         ← Voltar ao painel
     </a>
 

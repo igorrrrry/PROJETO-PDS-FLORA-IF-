@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}Excluir espécie | FloraIF{% endblock %}
+
+{% block content %}
+
+<main class="adm-page">
+
+    <section class="adm-header">
+        <div>
+            <span class="adm-eyebrow">GERENCIAMENTO</span>
+            <h1>Excluir espécie</h1>
+            <p>Confirme a remoção da espécie do catálogo.</p>
+        </div>
+    </section>
+
+    <section class="adm-delete-section">
+
+        <div class="adm-delete-icon">
+            ⚠️
+        </div>
+
+        <h2>Deseja realmente excluir esta espécie?</h2>
+
+        <p>
+            Você está prestes a excluir:
+        </p>
+
+        <div class="adm-delete-info">
+
+            {% if especie.foto %}
+                <img
+                    src="{{ especie.foto.url }}"
+                    alt="{{ especie.nome }}"
+                    width="150"
+                >
+            {% endif %}
+
+            <h3>{{ especie.nome }}</h3>
+
+            <p>{{ especie.nome_cientifico }}</p>
+
+            <span>{{ especie.origem }}</span>
+
+        </div>
+
+        <p class="adm-delete-warning">
+            Atenção: essa ação não poderá ser desfeita.
+            As fotos dos alunos relacionadas a esta espécie
+            também serão excluídas.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="adm-form-actions">
+
+                <button type="submit" class="adm-btn-delete">
+                    Sim, excluir espécie
+                </button>
+
+                <a href="{% url 'listar_especies' %}" class="adm-back">
+                    Não, voltar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
