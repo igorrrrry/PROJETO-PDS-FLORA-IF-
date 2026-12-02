@@ -173,9 +173,7 @@ h1 {
 }
 
 .btn-white {
-  transition:
-    color 0.4s ease,
-    background 0.4s ease;
+  transition:color 0.4s ease, background 0.4s ease;
   background: #f1f7f3;
   color: #214d31;
 }
@@ -929,12 +927,6 @@ h2 {
     box-shadow:0 5px 0 #d5e3d9,0 7px 12px rgba(30, 70, 45, 0.08);
     transform: translateY(0);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-.card-especie {
-    background: #ffffff;
-    border: 1px solid #dce8df;
-    border-radius: 16px;
-    
 }
 
 .card-especie:hover {
@@ -1885,3 +1877,1426 @@ h2 {
   }
 }
 
+
+/* =================================
+   PAINEL ADMINISTRATIVO - FLORAIF
+================================= */
+
+.adm-page {
+    background: #f1f7f3;
+    min-height: 100vh;
+    padding: 45px 7%;
+    color: #102f24;
+}
+
+/* CABEÇALHO */
+
+.adm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.adm-eyebrow {
+    color: #287a4d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.adm-header h1 {
+    color: #102f24;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.adm-header p {
+    color: #64776c;
+    font-size: 15px;
+}
+
+/* ESTATÍSTICAS */
+
+.adm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 45px;
+}
+
+.adm-stat {
+    background: #fff;
+    padding: 25px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #e1ebe3;
+    box-shadow: 0 5px 18px rgba(16, 47, 36, 0.04);
+}
+
+.adm-stat-icon {
+    background: #eef5ef;
+    width: 55px;
+    height: 55px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.adm-stat strong {
+    display: block;
+    font-size: 27px;
+    color: #185c3b;
+}
+
+.adm-stat span {
+    color: #718077;
+    font-size: 13px;
+}
+
+/* SEÇÃO DE GERENCIAMENTO */
+
+.adm-section {
+    margin-bottom: 35px;
+}
+
+.adm-section-title {
+    margin-bottom: 22px;
+}
+
+.adm-section-title h2 {
+    color: #102f24;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.adm-section-title p {
+    color: #718077;
+    font-size: 14px;
+}
+
+/* OPÇÕES */
+
+.adm-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.adm-option {
+    background: #fff;
+    padding: 28px;
+    border-radius: 24px;
+    text-decoration: none;
+    border: 1px solid #dce8df;
+    border-radius: 16px;
+    box-shadow:0 5px 0 #d5e3d9,0 7px 12px rgba(30, 70, 45, 0.08);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.adm-option:hover {
+    transform: translateY(4px);
+    box-shadow:0 1px 0 #d5e3d9,0 2px 5px rgba(30, 70, 45, 0.06);
+    border-color: #b8d2bf;
+}
+
+
+.adm-option-icon {
+    background: #eef5ef;
+    color: #185c3b;
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.adm-option h3 {
+    color: #102f24;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.adm-option p {
+    color: #718077;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.adm-option span {
+    color: #287a4d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* BOTÕES */
+
+.adm-btn-primary {
+    padding: 11px 21px;
+    border: none;
+    border-radius: 50px;
+    background: #185c3b;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 0 18px;
+    border-radius: 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.4s ease,background 0.4s ease;
+    cursor: pointer;
+}
+
+
+.adm-btn-primary:hover {
+    background: #287a4d;
+    transform: translateY(-2px)
+}
+
+.adm-back {
+    color: #214d31;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 0 18px;
+    border-radius: 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:color 0.4s ease, background 0.4s ease, transform 0.4s ease;
+    background: #fff;
+    border: 1px solid #dce8df;
+}
+
+.adm-back:hover {
+    background: var(--yellow);
+    color: #2e300f;
+    transform: translateY(-2px)
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .adm-page {
+        padding: 30px 5%;
+    }
+
+    .adm-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-options {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .adm-header h1 {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================
+   GERENCIAMENTO DE ESPÉCIES - FLORAIF
+   Inspirado no catálogo público
+========================================== */
+
+/* CABEÇALHO */
+
+.adm-header-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.adm-header-list .adm-btn-primary {
+    white-space: nowrap;
+}
+
+/* MENSAGENS */
+
+.adm-message {
+    background: #eef5ef;
+    color: #185c3b;
+    border: 1px solid #cbded0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* PESQUISA */
+
+
+/* PESQUISA */
+
+.adm-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* ÍCONE DE PESQUISA */
+
+.adm-search::before {
+    content: "⌕";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-55%);
+    color: #718077;
+    font-size: 23px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CAMPO */
+
+.adm-search input {
+    width: 450px;
+    max-width: 100%;
+    padding: 12px 18px 12px 42px;
+    border: 1px solid #dce8df;
+    border-radius: 50px;
+    outline: none;
+    background: #fff;
+    color: #102f24;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+.adm-search input:focus {
+    border-color: #b8d2bf;
+    box-shadow: 0 0 0 3px rgba(40, 122, 77, 0.07);
+}
+
+.adm-search input::placeholder {
+    color: #9aa99f;
+}
+
+/* BOTÃO PESQUISAR */
+
+.adm-search button {
+    padding: 11px 21px;
+    border: none;
+    border-radius: 50px;
+    background: #185c3b;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 0 18px;
+    border-radius: 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.4s ease,background 0.4s ease;
+    cursor: pointer;
+  
+}
+
+.adm-search button:hover {
+    background: #287a4d;
+    transform: translateY(-2px)
+}
+
+/* LIMPAR PESQUISA */
+
+.adm-search a {
+    color: #214d31;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 0 18px;
+    border-radius: 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:color 0.4s ease, background 0.4s ease, transform 0.4s ease;
+    background: #fff;
+    border: 1px solid #dce8df;
+}
+
+
+.adm-search a:hover {
+    background: var(--yellow);
+    color: #2e300f;
+    transform: translateY(-2px)
+}
+
+@media (max-width: 768px) {
+    .adm-search {
+        flex-wrap: wrap;
+    }
+
+    .adm-search input {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+}
+
+
+/* CABEÇALHO DA LISTAGEM */
+
+.adm-list-section {
+    margin-bottom: 35px;
+}
+
+.adm-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.adm-list-heading h2 {
+    color: #102f24;
+    font-size: 23px;
+}
+
+.adm-list-heading span {
+    background: #eef5ef;
+    color: #185c3b;
+    padding: 7px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* GRID */
+
+.adm-species-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* CARD */
+
+.adm-species-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 16px;
+    box-shadow: 0 5px 0 #d5e3d9,
+                0 7px 12px rgba(30, 70, 45, 0.06);
+    transform: translateY(0);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.adm-species-card:hover {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #d5e3d9,
+                0 2px 5px rgba(30, 70, 45, 0.06);
+    border-color: #b8d2bf;
+}
+
+/* IMAGEM */
+
+.adm-species-image {
+    width: 7rem;
+    height: 7rem;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eef5ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.adm-species-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.adm-species-card:hover .adm-species-image img {
+    transform: scale(1.05);
+}
+
+.adm-species-image span {
+    font-size: 45px;
+    line-height: 1;
+}
+
+/* INFORMAÇÕES */
+
+.adm-species-info {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 5px;
+}
+
+.adm-species-info h3 {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 0 0 3px;
+    color: #111f16;
+}
+
+.adm-scientific {
+    margin: 0 0 12px;
+    color: #68746e;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+}
+
+/* TAGS */
+
+.adm-species-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.adm-species-tags span {
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 600;
+}
+
+.adm-species-tags span:first-child {
+    background: #e9f5dc;
+    color: #2a7044;
+    transition: 0.3s ease;
+}
+
+.adm-species-tags span:last-child {
+    background: #fff2c7;
+    color: #8e6808;
+    transition: 0.3s ease;
+}
+
+.adm-species-card:hover .adm-species-tags span:first-child {
+    background: #C5E5A5;
+    color: #1B6338;
+}
+
+.adm-species-card:hover .adm-species-tags span:last-child {
+    background: #FFC20A;
+    color: #705000;
+}
+
+/* BOTÕES DE AÇÃO */
+
+.adm-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.adm-btn-edit,
+.adm-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+/* EDITAR */
+
+.adm-btn-edit {
+    background: #185c3b;
+    color: #fff;
+}
+
+.adm-btn-edit:hover {
+    background: #287a4d;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* EXCLUIR */
+
+.adm-btn-delete {
+    background: #fff1ef;
+    color: #b94b40;
+    border: 1px solid #f3d8d4;
+}
+
+.adm-btn-delete:hover {
+    background: #b94b40;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* LISTA VAZIA */
+
+.adm-empty {
+    grid-column: 1 / -1;
+    background: #fff;
+    border: 1px dashed #cbded0;
+    border-radius: 16px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.adm-empty > span {
+    font-size: 45px;
+}
+
+.adm-empty h3 {
+    color: #102f24;
+    font-size: 19px;
+    margin: 14px 0 8px;
+}
+
+.adm-empty p {
+    color: #718077;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .adm-species-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .adm-header-list {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .adm-search {
+        flex-wrap: wrap;
+    }
+
+    .adm-search input {
+        flex-basis: 100%;
+    }
+
+    .adm-search button {
+        flex: 1;
+    }
+
+    .adm-species-card {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .adm-species-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adm-species-image {
+        width: 100%;
+        height: 170px;
+    }
+
+    .adm-species-info {
+        width: 100%;
+        padding: 5px;
+    }
+
+    .adm-card-actions {
+        width: 100%;
+    }
+
+    .adm-btn-edit,
+    .adm-btn-delete {
+        flex: 1;
+    }
+
+    .adm-list-heading h2 {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   CADASTRO DE ESPÉCIES - FLORAIF
+========================================== */
+
+/* CONTAINER DO FORMULÁRIO */
+
+.adm-form-section {
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 5px 0 #d5e3d9,
+                0 7px 12px rgba(30, 70, 45, 0.05);
+    margin-bottom: 30px;
+}
+
+/* ORGANIZAÇÃO DOS CAMPOS */
+
+.adm-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 22px;
+}
+
+/* GRUPOS */
+
+.adm-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+/* RÓTULOS */
+
+.adm-form-group label {
+    color: #102f24;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* CAMPOS DE TEXTO, NÚMERO E ARQUIVO */
+
+.adm-form-group input,
+.adm-form-group select,
+.adm-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    outline: none;
+    background: #f9fcf9;
+    color: #102f24;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+/* FOCO DOS CAMPOS */
+
+.adm-form-group input:focus,
+.adm-form-group select:focus,
+.adm-form-group textarea:focus {
+    border-color: #287a4d;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(40, 122, 77, 0.08);
+}
+
+/* PLACEHOLDER */
+
+.adm-form-group input::placeholder,
+.adm-form-group textarea::placeholder {
+    color: #9aa99f;
+}
+
+/* ÁREAS DE TEXTO */
+
+.adm-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* CAMPO DE FOTOGRAFIA */
+
+.adm-form-group input[type="file"] {
+    padding: 10px;
+    background: #f1f7f3;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.adm-form-group input[type="file"]::file-selector-button {
+    padding: 9px 15px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 50px;
+    background: #185c3b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.adm-form-group input[type="file"]::file-selector-button:hover {
+    background: #287a4d;
+}
+
+/* CAMPOS QUE OCUPAM A LARGURA COMPLETA */
+
+.adm-form-group:nth-child(5),
+.adm-form-group:nth-child(6),
+.adm-form-group:nth-child(7),
+.adm-form-group:nth-child(8) {
+    grid-column: 1 / -1;
+}
+
+/* ERROS DO DJANGO */
+
+.adm-form-group ul.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #b94b40;
+    font-size: 12px;
+}
+
+.adm-form-group input:has(+ ul.errorlist),
+.adm-form-group textarea:has(+ ul.errorlist) {
+    border-color: #d87970;
+}
+
+/* AÇÕES DO FORMULÁRIO */
+
+.adm-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #edf2ee;
+}
+
+/* BOTÃO CADASTRAR */
+
+.adm-form-actions .adm-btn-primary {
+    padding: 13px 25px;
+    border-radius: 50px;
+    font-family: inherit;
+}
+
+/* BOTÃO CANCELAR */
+
+.adm-form-actions .adm-back {
+    margin-top: 0;
+    padding: 13px 25px;
+    border-radius: 50px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .adm-form-section {
+        padding: 25px 20px;
+    }
+
+    .adm-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .adm-form-group:nth-child(n) {
+        grid-column: 1 / -1;
+    }
+
+    .adm-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .adm-form-actions .adm-btn-primary,
+    .adm-form-actions .adm-back {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .adm-form-section {
+        padding: 20px 15px;
+    }
+}
+
+/* ==========================================
+   FOTOGRAFIA - EDIÇÃO DE ESPÉCIES
+========================================== */
+
+/* Área de informações da espécie */
+
+.adm-edit-info {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.adm-edit-info h2 {
+    color: #102f24;
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.adm-edit-info img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #dce8df;
+    display: block;
+}
+
+/* Campo de fotografia */
+
+.adm-form-group input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    background: #f1f7f3;
+    color: #102f24;
+    font-size: 13px;
+}
+
+/* Botão de selecionar arquivo */
+
+.adm-form-group input[type="file"]::file-selector-button {
+    padding: 9px 16px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 50px;
+    background: #185c3b;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.adm-form-group input[type="file"]::file-selector-button:hover {
+    background: #287a4d;
+}
+
+/* Link da fotografia atual */
+
+.adm-form-group input[type="file"] ~ a {
+    color: #287a4d;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Checkbox de remover fotografia */
+
+.adm-form-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 10px 7px 10px 0;
+    accent-color: #185c3b;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Texto da opção Clear */
+
+.adm-form-group input[type="checkbox"] + label {
+    display: inline;
+    color: #718077;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+    .adm-edit-info img {
+        width: 130px;
+        height: 110px;
+    }
+}
+
+/* ==========================================
+   EXCLUSÃO DE ESPÉCIES - FLORAIF
+========================================== */
+
+/* CONTAINER */
+
+.adm-delete-section {
+    max-width: 650px;
+    margin: 25px auto 40px;
+    padding: 35px;
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 22px;
+    box-shadow: 0 5px 0 #d5e3d9,
+                0 7px 15px rgba(30, 70, 45, 0.06);
+    text-align: center;
+}
+
+/* ÍCONE DE ALERTA */
+
+.adm-delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff2c7;
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+/* TÍTULO */
+
+.adm-delete-section h2 {
+    color: #102f24;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+/* TEXTOS */
+
+.adm-delete-section > p {
+    color: #718077;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* INFORMAÇÕES DA ESPÉCIE */
+
+.adm-delete-info {
+    margin: 25px 0;
+    padding: 22px;
+    background: #f1f7f3;
+    border: 1px solid #dce8df;
+    border-radius: 17px;
+}
+
+/* IMAGEM */
+
+
+.adm-delete-info img {
+    width: 220px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    margin: 0 auto 18px;
+    border: 1px solid #dce8df;
+    box-shadow: 0 4px 10px rgba(30, 70, 45, 0.08);
+}
+
+
+/* NOME */
+
+.adm-delete-info h3 {
+    color: #102f24;
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+/* NOME CIENTÍFICO */
+
+.adm-delete-info p {
+    color: #68746e;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* ORIGEM */
+
+.adm-delete-info span {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e9f5dc;
+    color: #2a7044;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* AVISO DE EXCLUSÃO */
+
+.adm-delete-section .adm-delete-warning {
+    margin: 20px 0;
+    padding: 14px 17px;
+    background: #fff1ef;
+    border: 1px solid #f3d8d4;
+    border-radius: 13px;
+    color: #a7473e;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* BOTÕES */
+
+.adm-delete-section .adm-form-actions {
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #edf2ee;
+}
+
+/* BOTÃO EXCLUIR */
+
+.adm-delete-section .adm-btn-delete {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 50px;
+    background: #b94b40;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.adm-delete-section .adm-btn-delete:hover {
+    background: #96382f;
+    transform: translateY(-2px);
+}
+
+/* BOTÃO VOLTAR */
+
+.adm-delete-section .adm-back {
+    margin-top: 0;
+    padding: 13px 22px;
+    border-radius: 50px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .adm-delete-section {
+        padding: 25px 20px;
+        margin-top: 15px;
+    }
+
+    .adm-delete-section h2 {
+        font-size: 19px;
+    }
+
+    .adm-delete-section .adm-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .adm-delete-section .adm-form-actions button,
+    .adm-delete-section .adm-form-actions a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================
+   GERENCIAMENTO DE FOTOS DOS ALUNOS - FLORAIF
+========================================== */
+
+/* CABEÇALHO */
+
+.adm-photos-page > h2 {
+    color: #102f24;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.adm-photos-page > p {
+    color: #718077;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* DIVISÓRIA */
+
+.adm-photos-page hr {
+    border: none;
+    border-top: 1px solid #dce8df;
+    margin: 30px 0;
+}
+
+/* GRID DE FOTOS */
+
+.adm-photos-page .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0;
+}
+
+.adm-photos-page .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* CARD */
+
+.adm-photos-page .card {
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 18px;
+    box-shadow: 0 5px 0 #d5e3d9,
+                0 7px 12px rgba(30, 70, 45, 0.06);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.adm-photos-page .card:hover {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #d5e3d9,
+                0 3px 7px rgba(30, 70, 45, 0.06);
+    border-color: #b8d2bf;
+}
+
+/* FOTOGRAFIA */
+
+.adm-photos-page .card-img-top {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.adm-photos-page .card:hover .card-img-top {
+    transform: scale(1.025);
+}
+
+/* CONTEÚDO */
+
+.adm-photos-page .card-body {
+    padding: 22px;
+}
+
+.adm-photos-page .card-title {
+    color: #102f24;
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 17px;
+}
+
+/* INFORMAÇÕES */
+
+.adm-photos-page .card-body p {
+    color: #68746e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.adm-photos-page .card-body p strong {
+    color: #185c3b;
+    font-weight: 700;
+}
+
+/* STATUS */
+
+.adm-photos-page .badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.adm-photos-page .badge.bg-success {
+    background: #e2f2df !important;
+    color: #246b3c !important;
+}
+
+.adm-photos-page .badge.bg-warning {
+    background: #fff2c7 !important;
+    color: #8e6808 !important;
+}
+
+/* RODAPÉ DO CARD */
+
+.adm-photos-page .card-footer {
+    padding: 17px 22px 20px;
+    background: #f9fcf9;
+    border-top: 1px solid #edf2ee;
+}
+
+/* FORMULÁRIOS DOS BOTÕES */
+
+.adm-photos-page .card-footer form {
+    margin-bottom: 10px !important;
+}
+
+.adm-photos-page .card-footer form:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* BOTÕES */
+
+.adm-photos-page .card-footer button {
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* APROVAR */
+
+.adm-photos-page .btn-success {
+    background: #185c3b !important;
+    color: #fff !important;
+}
+
+.adm-photos-page .btn-success:hover {
+    background: #287a4d !important;
+    transform: translateY(-2px);
+}
+
+/* REJEITAR */
+
+.adm-photos-page .btn-danger {
+    background: #fff1ef !important;
+    color: #b94b40 !important;
+    border: 1px solid #f3d8d4 !important;
+}
+
+.adm-photos-page .btn-danger:hover {
+    background: #b94b40 !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+/* FOTOS JÁ APROVADAS */
+
+.adm-photos-page .card-footer:empty {
+    display: none;
+}
+
+/* MENSAGENS */
+
+.adm-photos-page .alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 13px;
+    font-size: 14px;
+    border: 1px solid #dce8df;
+}
+
+.adm-photos-page .alert-success {
+    background: #e9f5dc;
+    color: #246b3c;
+}
+
+.adm-photos-page .alert-error,
+.adm-photos-page .alert-danger {
+    background: #fff1ef;
+    color: #a7473e;
+}
+
+.adm-photos-page .alert-info {
+    background: #eef5ef;
+    color: #185c3b;
+}
+
+/* NENHUMA FOTO */
+
+.adm-photos-page > .alert-info {
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+}
+
+/* VOLTAR AO PAINEL */
+
+.adm-photos-page > .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px !important;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 50px;
+    background: #fff !important;
+    color: #185c3b !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.adm-photos-page > .btn-secondary:hover {
+    background: var(--yellow) !important;
+    color: #102f24 !important;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+    .adm-photos-page .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .adm-photos-page .row {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-photos-page > h2 {
+        font-size: 25px;
+    }
+
+    .adm-photos-page .card-img-top {
+        height: 230px;
+    }
+}
