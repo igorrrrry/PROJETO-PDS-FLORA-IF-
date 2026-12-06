@@ -128,4 +128,72 @@
 
 </main>
 
+   <!-- PAGINAÇÃO -->
+    {% if especies.paginator.num_pages > 1 %}
+
+        <div class="paginacao-container">
+
+            <div class="paginacao-info">
+                Página <strong>{{ especies.number }}</strong>
+                de <strong>{{ especies.paginator.num_pages }}</strong>
+            </div>
+
+            <nav class="paginacao">
+
+                {% if especies.has_previous %}
+
+                    <a href="?page={{ especies.previous_page_number }}"
+                       class="pagina-btn">
+                        &laquo; Anterior
+                    </a>
+
+                {% else %}
+
+                    <span class="pagina-btn desativado">
+                        &laquo; Anterior
+                    </span>
+
+                {% endif %}
+
+                {% for numero in especies.paginator.page_range %}
+
+                    {% if numero == especies.number %}
+
+                        <span class="pagina-numero ativa">
+                            {{ numero }}
+                        </span>
+
+                    {% elif numero >= especies.number|add:'-2' and numero <= especies.number|add:'2' %}
+
+                        <a href="?page={{ numero }}"
+                           class="pagina-numero">
+                            {{ numero }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {% if especies.has_next %}
+
+                    <a href="?page={{ especies.next_page_number }}"
+                       class="pagina-btn">
+                        Próxima &raquo;
+                    </a>
+
+                {% else %}
+
+                    <span class="pagina-btn desativado">
+                        Próxima &raquo;
+                    </span>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    {% endif %}
+
 {% endblock %}
+

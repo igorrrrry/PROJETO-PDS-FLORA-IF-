@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% load static %}
@@ -8,18 +9,18 @@
 
 <main class="especies-page">
 
-    <!-- CABEÇALHO DA PÁGINA -->
+    <!-- CABEÇALHO -->
     <section class="especies-header">
 
         <h1>Espécies</h1>
 
         <p>
-            Todas as espécies cadastradas no sistema. Os registros abaixo são fictícios
-            e serão substituídos pelos dados coletados em campo.
+            Todas as espécies cadastradas no sistema.
+            Os registros abaixo são fictícios e serão substituídos
+            pelos dados coletados em campo.
         </p>
 
     </section>
-
 
     <!-- BUSCA -->
     <section class="especies-busca">
@@ -35,47 +36,128 @@
 
     </section>
 
-
-    <!-- CARDS DAS ESPÉCIES -->
+    <!-- CARDS -->
     <section class="especies-grid">
-{% for especie in especies %}
 
-    <a href="{% url 'detalhe_especie' especie.slug %}" class="card-especie">
+        {% for especie in especies %}
 
-        <div class="imagem-especie">
-            
-            <img src="{{ especie.foto.url }}" alt="{{ especie.nome }}">
-            
-        </div>
-        <div class="info-especie">
+            <a href="{% url 'detalhe_especie' especie.slug %}"
+               class="card-especie">
 
-            <h2>{{ especie.nome }}</h2>
+                <div class="imagem-especie">
 
-            <p class="nome-cientifico">
-                {{ especie.nome_cientifico }}
-            </p>
+                    {% if especie.foto %}
+                        <img
+                            src="{{ especie.foto.url }}"
+                            alt="{{ especie.nome }}"
+                        >
+                    {% endif %}
 
-            <div class="tags-especie">
-                <span class="tag origem">
-                    {{ especie.origem }}
-                </span>
+                </div>
 
-                <span class="tag quantidade">
-                    {{ especie.quantidade }} exemplar(es)
-                </span>
-            </div>
+                <div class="info-especie">
 
-        </div>
+                    <h2>{{ especie.nome }}</h2>
 
-</a>
+                    <p class="nome-cientifico">
+                        {{ especie.nome_cientifico }}
+                    </p>
 
-{% endfor %}
+                    <div class="tags-especie">
+
+                        <span class="tag origem">
+                            {{ especie.origem }}
+                        </span>
+
+                        <span class="tag quantidade">
+                            {{ especie.quantidade }} exemplar(es)
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>Nenhuma espécie cadastrada.</p>
+
+        {% endfor %}
 
     </section>
 
+
 </main>
 
+    <!-- PAGINAÇÃO -->
+    {% if especies.paginator.num_pages > 1 %}
+
+        <div class="paginacao-container">
+
+            <div class="paginacao-info">
+                Página <strong>{{ especies.number }}</strong>
+                de <strong>{{ especies.paginator.num_pages }}</strong>
+            </div>
+
+            <nav class="paginacao">
+
+                {% if especies.has_previous %}
+
+                    <a href="?page={{ especies.previous_page_number }}"
+                       class="pagina-btn">
+                        &laquo; Anterior
+                    </a>
+
+                {% else %}
+
+                    <span class="pagina-btn desativado">
+                        &laquo; Anterior
+                    </span>
+
+                {% endif %}
+
+                {% for numero in especies.paginator.page_range %}
+
+                    {% if numero == especies.number %}
+
+                        <span class="pagina-numero ativa">
+                            {{ numero }}
+                        </span>
+
+                    {% elif numero >= especies.number|add:'-2' and numero <= especies.number|add:'2' %}
+
+                        <a href="?page={{ numero }}"
+                           class="pagina-numero">
+                            {{ numero }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {% if especies.has_next %}
+
+                    <a href="?page={{ especies.next_page_number }}"
+                       class="pagina-btn">
+                        Próxima &raquo;
+                    </a>
+
+                {% else %}
+
+                    <span class="pagina-btn desativado">
+                        Próxima &raquo;
+                    </span>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    {% endif %}
 
 {% include 'fragments/footer.html' %}
 
 {% endblock %}
+

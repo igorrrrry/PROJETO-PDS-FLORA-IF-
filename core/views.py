@@ -3,6 +3,7 @@ from django.utils.text import slugify
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator
 
 from .models import Especie, FotoAluno
 from .forms import EspecieForm
@@ -20,6 +21,9 @@ def curiosidades(request):
 
 def especie(request):
     especies = Especie.objects.all()
+    paginator = Paginator(especies, 6)
+    pagina = request.GET.get('page')
+    especies = paginator.get_page(pagina)
     return render(request, 'core/especie.html', {'especies': especies})
 
 def sobre(request):
@@ -64,6 +68,9 @@ def gerenciar_fotos(request):
     fotos = FotoAluno.objects.select_related(
         'especie'
     ).order_by('-data_envio')
+
+    paginator = Paginator(fotos, 6)
+    fotos = paginator.get_page(request.GET.get('page'))
 
     return render(
         request,
@@ -145,6 +152,10 @@ def listar_especies(request):
 
     if pesquisa:
         especies = especies.filter(nome__icontains=pesquisa)
+
+    paginator = Paginator(especies, 6)
+    pagina = request.GET.get('page')
+    especies = paginator.get_page(pagina)
 
     return render(
         request,
