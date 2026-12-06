@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Entrar | FloraIF{% endblock %}
+
+{% block content %}
+
+<main class="adm-page">
+
+    <section class="adm-header">
+        <div>
+            <span class="adm-eyebrow">ACESSO</span>
+            <h1>Entrar</h1>
+            <p>Acesse sua conta para utilizar as funcionalidades do FloraIF.</p>
+        </div>
+    </section>
+
+    <section class="adm-form-section">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if erro %}
+                <div class="adm-message">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            <div class="adm-form">
+
+                <div class="adm-form-group">
+                    <label for="username">Nome de usuário</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Digite seu nome de usuário"
+                        required
+                    >
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="password">Senha</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="adm-form-actions">
+
+                <button type="submit" class="adm-btn-primary">
+                    Entrar
+                </button>
+
+                <a href="{% url 'cadastrar_usuario' %}" class="adm-back">
+                    Criar uma conta
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}

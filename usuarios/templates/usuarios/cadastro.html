@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta | FloraIF{% endblock %}
+
+{% block content %}
+
+<main class="adm-page">
+
+    <section class="adm-header">
+        <div>
+            <span class="adm-eyebrow">CADASTRO</span>
+            <h1>Criar conta</h1>
+            <p>Preencha os campos abaixo para criar sua conta no FloraIF.</p>
+        </div>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="adm-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="adm-form-section">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="adm-form">
+
+                <div class="adm-form-group">
+                    <label for="{{ form.username.id_for_label }}">
+                        Nome de usuário
+                    </label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.first_name.id_for_label }}">
+                        Nome
+                    </label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.last_name.id_for_label }}">
+                        Sobrenome
+                    </label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.email.id_for_label }}">
+                        E-mail
+                    </label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.password1.id_for_label }}">
+                        Senha
+                    </label>
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+
+                <div class="adm-form-group">
+                    <label for="{{ form.password2.id_for_label }}">
+                        Confirme sua senha
+                    </label>
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+
+            </div>
+
+            <div class="adm-form-actions">
+
+                <button type="submit" class="adm-btn-primary">
+                    Criar conta
+                </button>
+
+                <a href="" class="adm-back">
+                    Já tenho uma conta
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
