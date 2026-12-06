@@ -12,7 +12,7 @@
         escolha quais serão publicadas no site.
     </p>
 
-    <!-- Mensagens de feedback -->
+    <!-- MENSAGENS -->
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{{ message.tags }}">
@@ -120,6 +120,62 @@
             {% endfor %}
 
         </div>
+
+        <!-- PAGINAÇÃO -->
+        {% if fotos.paginator.num_pages > 1 %}
+
+            <div class="paginacao-container">
+
+                <div class="paginacao-info">
+                    Página <strong>{{ fotos.number }}</strong>
+                    de <strong>{{ fotos.paginator.num_pages }}</strong>
+                </div>
+
+                <nav class="paginacao">
+
+                    {% if fotos.has_previous %}
+                        <a href="?page={{ fotos.previous_page_number }}"
+                           class="pagina-btn">
+                            &laquo; Anterior
+                        </a>
+                    {% else %}
+                        <span class="pagina-btn desativado">
+                            &laquo; Anterior
+                        </span>
+                    {% endif %}
+
+                    {% for numero in fotos.paginator.page_range %}
+
+                        {% if numero == fotos.number %}
+                            <span class="pagina-numero ativa">
+                                {{ numero }}
+                            </span>
+
+                        {% elif numero >= fotos.number|add:'-2' and numero <= fotos.number|add:'2' %}
+                            <a href="?page={{ numero }}"
+                               class="pagina-numero">
+                                {{ numero }}
+                            </a>
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if fotos.has_next %}
+                        <a href="?page={{ fotos.next_page_number }}"
+                           class="pagina-btn">
+                            Próxima &raquo;
+                        </a>
+                    {% else %}
+                        <span class="pagina-btn desativado">
+                            Próxima &raquo;
+                        </span>
+                    {% endif %}
+
+                </nav>
+
+            </div>
+
+        {% endif %}
 
     {% else %}
 
