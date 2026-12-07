@@ -1,8 +1,9 @@
 
 from django.contrib import messages
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout as auth_logout
 from .forms import UsuarioForm
+from django.views.decorators.http import require_POST
 
 
 def cadastrar_usuario(request):
@@ -52,3 +53,8 @@ def login_usuario(request):
             })
 
     return render(request, 'usuarios/login.html')
+
+@require_POST
+def sair(request):
+    auth_logout(request)
+    return redirect('home')

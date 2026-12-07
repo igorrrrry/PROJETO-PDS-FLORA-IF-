@@ -9,7 +9,7 @@
 
 <main class="detalhe-page">
 
-    <!-- VOLTAR -->
+
 
     <a
         href="{% url 'especie' %}"
@@ -19,7 +19,6 @@
     </a>
 
 
-    <!-- CABEÇALHO -->
 
     <section class="detalhe-hero">
 
@@ -81,8 +80,6 @@
     </section>
 
 
-    <!-- INFORMAÇÕES -->
-
     <section class="informacoes-especie">
 
         <div class="info-box">
@@ -109,8 +106,6 @@
     </section>
 
 
-    <!-- FOTOS DOS ALUNOS -->
-
     <section class="fotos-alunos">
 
         <div class="secao-titulo">
@@ -130,8 +125,6 @@
 
         </div>
 
-
-        <!-- GALERIA -->
 
         <div class="galeria-alunos">
 
@@ -185,8 +178,7 @@
         </div>
 
 
-        <!-- FORMULÁRIO -->
-
+{% if usuario_aluno_ou_admin %}
         <div class="enviar-foto">
 
             <h2>
@@ -267,6 +259,7 @@
 
         </div>
 
+{% endif %} 
     </section>
 
 </main>

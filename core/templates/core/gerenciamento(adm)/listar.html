@@ -21,7 +21,6 @@
 
     </section>
 
-    <!-- MENSAGENS -->
     {% if messages %}
         {% for message in messages %}
             <div class="adm-message">
@@ -29,9 +28,9 @@
             </div>
         {% endfor %}
     {% endif %}
-
+    <section class="adm-pesquisa">
     <form method="GET" class="adm-search">
-
+    
     <input
         type="text"
         name="pesquisa"
@@ -46,13 +45,13 @@
             Limpar pesquisa
         </a>
     </form>
-
+    </section>
     <!-- LISTAGEM -->
     <section class="adm-list-section">
 
         <div class="adm-list-heading">
             <h2>Catálogo de espécies</h2>
-            <span>{{ especies|length }} registros</span>
+            <span>{{ especie|length }} registros</span>
         </div>
 
         <div class="adm-species-grid">
@@ -121,14 +120,13 @@
         </div>
 
     </section>
-
+  <section class="adm-voltar-ao-painel">
     <a href="{% url 'painel_admin' %}" class="adm-back">
         ← Voltar ao painel
     </a>
-
+  </section>
 </main>
 
-   <!-- PAGINAÇÃO -->
     {% if especies.paginator.num_pages > 1 %}
 
         <div class="paginacao-container">
@@ -195,5 +193,6 @@
 
     {% endif %}
 
+{% include 'fragments/footer.html' %}
 {% endblock %}
 
