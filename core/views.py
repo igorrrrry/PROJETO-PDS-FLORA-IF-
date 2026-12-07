@@ -1,30 +1,38 @@
 from django.shortcuts import render, redirect
 from django.utils.text import slugify
 from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import login_required, user_passes_test
+from usuarios.permissions import usuario_admin
 from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
+
 
 from .models import Especie, FotoAluno
 from .forms import EspecieForm
 def administrador(user):
     return user.is_authenticated and user.is_staff
 
+
+
 def home(request):
     return render(request, 'core/home.html')
-
-def mapa(request):
-    return render(request, 'core/mapa.html')
 
 def curiosidades(request):
     return render(request, 'core/curiosidades.html')
 
 def especie(request):
-    especies = Especie.objects.all()
+    pesquisa = request.GET.get('pesquisa', '')
+
+    especies = Especie.objects.all().order_by('nome')
+    especie = especies
+    if pesquisa:
+        especies = especies.filter(nome__icontains=pesquisa)
+        especie = especies
+
     paginator = Paginator(especies, 6)
     pagina = request.GET.get('page')
     especies = paginator.get_page(pagina)
-    return render(request, 'core/especie.html', {'especies': especies})
+    return render(request, 'core/especie.html', {'especies': especies, 'pesquisa': pesquisa, 'especie' : especie})
 
 def sobre(request):
     return render (request, 'core/sobre.html')
@@ -33,6 +41,12 @@ def detalhe_especie(request, slug):
 
     especie = Especie.objects.get(slug=slug)
 
+    usuario_aluno_ou_admin = (
+        request.user.is_authenticated
+        and request.user.groups.filter(
+            name__in=['Alunos', 'Admins']
+        ).exists()
+    )
     if request.method == 'POST':
 
         foto = request.FILES.get('foto')
@@ -58,17 +72,17 @@ def detalhe_especie(request, slug):
 
     fotos = especie.fotos_alunos.filter(aprovada=True).order_by('-data_envio')
 
-    return render(request,'core/detalhe_especie.html',{'especie': especie,'fotos': fotos}
+    return render(request,'core/detalhe_especie.html',{'especie': especie,'fotos': fotos,   'usuario_aluno_ou_admin': usuario_aluno_ou_admin,}
 )
 
-
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def gerenciar_fotos(request):
 
     fotos = FotoAluno.objects.select_related(
         'especie'
     ).order_by('-data_envio')
-
+    foto = fotos
     paginator = Paginator(fotos, 6)
     fotos = paginator.get_page(request.GET.get('page'))
 
@@ -76,12 +90,14 @@ def gerenciar_fotos(request):
         request,
         'core/gerenciamento(adm)/fotos_alunos.html',
         {
-            'fotos': fotos
+            'fotos': fotos,
+            'foto' : foto
         }
     )
 
 
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 @require_POST
 def aprovar_foto(request, id):
 
@@ -99,7 +115,8 @@ def aprovar_foto(request, id):
     return redirect('gerenciar_fotos')
 
 
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 @require_POST
 def rejeitar_foto(request, id):
 
@@ -118,8 +135,8 @@ def rejeitar_foto(request, id):
 
     return redirect('gerenciar_fotos')
 
-
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def painel_admin(request):
 
     total_especies = Especie.objects.count()
@@ -142,16 +159,17 @@ def painel_admin(request):
 # =====================================
 # READ - LISTAR ESPÉCIES
 # =====================================
-
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def listar_especies(request):
 
     pesquisa = request.GET.get('pesquisa', '')
 
     especies = Especie.objects.all().order_by('nome')
-
+    especie = especies
     if pesquisa:
         especies = especies.filter(nome__icontains=pesquisa)
+        especie = especies
 
     paginator = Paginator(especies, 6)
     pagina = request.GET.get('page')
@@ -163,6 +181,7 @@ def listar_especies(request):
         {
             'especies': especies,
             'pesquisa': pesquisa,
+            'especie' :especie,
         }
     )
 
@@ -170,8 +189,8 @@ def listar_especies(request):
 # =====================================
 # CREATE - CADASTRAR ESPÉCIE
 # =====================================
-
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def cadastrar_especie(request):
 
     if request.method == 'POST':
@@ -207,8 +226,8 @@ def cadastrar_especie(request):
 # =====================================
 # UPDATE - EDITAR ESPÉCIE
 # =====================================
-
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def editar_especie(request, id):
 
     especie = Especie.objects.filter(id=id).first()
@@ -255,7 +274,8 @@ def editar_especie(request, id):
         }
     )
 
-@user_passes_test(administrador, login_url='/admin/login/')
+@login_required
+@user_passes_test(usuario_admin)
 def excluir_especie(request, id):
     especie = Especie.objects.filter(id=id).first()
     if especie is None:

@@ -8,26 +8,39 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-inner">
-            <a href="{% url 'home' %}" class="brand">
-                <span class="brand-tree">🌳</span>
-                <span>
-                    <strong>Flora do IFRN</strong>
-                    <small>Campus Pau dos Ferros</small>
-                </span>
-            </a>
+    
+<header class="navbar">
+    <div class="nav-inner">
 
-            <nav class="nav-links" aria-label="Navegação principal">
-                <a href="{% url 'home' %}" class="active">Início</a>
-                <a href="{% url 'mapa' %}">Mapa</a>
-                <a href="{% url 'especie' %}">Espécies</a>
-                <a href="{% url 'curiosidades' %}">Curiosidades</a>
-                <a href="{% url 'sobre' %}">Sobre</a>
-                <a href="{% url 'painel_admin' %}">Admin</a>
-            </nav>
+        <div class="nav-auth">
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-auth-btn">Sair</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-auth-btn">Entrar</a>
+            {% endif %}
         </div>
-    </header>
+
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-tree">🌳</span>
+            <span>
+                <strong>Flora do IFRN</strong>
+                <small>Campus Pau dos Ferros</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}ativo{% endif %}">Início</a>
+            <a href="{% url 'especie' %}" class="{% if request.resolver_match.url_name == 'especie' %}ativo{% endif %}">Espécies</a>
+            <a href="{% url 'curiosidades' %} " class="{% if request.resolver_match.url_name == 'curiosidades' %}ativo{% endif %}">Curiosidades</a>
+            <a href="{% url 'sobre' %}" class="{% if request.resolver_match.url_name == 'sobre' %}ativo{% endif %}">Sobre</a>
+            <a href="{% url 'painel_admin' %}" class="{% if request.resolver_match.url_name == 'painel_admin' or request.resolver_match.url_name == 'gerenciar_fotos' or request.resolver_match.url_name == 'aprovar_foto' or request.resolver_match.url_name == 'rejeitar_foto' or request.resolver_match.url_name == 'listar_especies' or request.resolver_match.url_name == 'cadastrar_especie' or request.resolver_match.url_name == 'editar_especie' or request.resolver_match.url_name == 'excluir_especie' %}ativo{% endif %}">Admin</a>
+        </nav>
+
+    </div>
+</header>
 
     {% block content %}{% endblock %}
 </body>

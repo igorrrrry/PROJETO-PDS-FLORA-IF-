@@ -22,7 +22,12 @@
     {% endif %}
 
     <hr>
+    <section class="adm-list-section">
 
+        <div class="adm-list-heading">
+            <h2>quantidade de fotos:  {{ foto|length }}</h2>
+        </div>
+    </section>
     {% if fotos %}
 
         <div class="row">
@@ -121,7 +126,6 @@
 
         </div>
 
-        <!-- PAGINAÇÃO -->
         {% if fotos.paginator.num_pages > 1 %}
 
             <div class="paginacao-container">
@@ -190,5 +194,5 @@
     </a>
 
 </main>
-
+{% include 'fragments/footer.html' %}
 {% endblock %}

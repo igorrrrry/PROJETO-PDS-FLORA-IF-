@@ -9,7 +9,6 @@
 
 <main class="especies-page">
 
-    <!-- CABEÇALHO -->
     <section class="especies-header">
 
         <h1>Espécies</h1>
@@ -22,21 +21,35 @@
 
     </section>
 
-    <!-- BUSCA -->
     <section class="especies-busca">
 
-        <div class="campo-busca">
-            <span>⌕</span>
+    <form method="GET" class="adm-search">
 
-            <input
-                type="text"
-                placeholder="Buscar espécie..."
-            >
-        </div>
+        <input
+            type="text"
+            name="pesquisa"
+            placeholder="Pesquisar espécie pelo nome..."
+            value="{{ pesquisa }}"
+        >
+
+        <button type="submit">
+            Pesquisar
+        </button>
+
+        <a href="{% url 'especie' %}">
+            Limpar pesquisa
+        </a>
+
+    </form>
 
     </section>
+    <section class="adm-list-section">
 
-    <!-- CARDS -->
+        <div class="adm-list-heading">
+            <h2>Catálogo de espécies</h2>
+            <span>{{ especie|length }} registros</span>
+        </div>
+    </section>
     <section class="especies-grid">
 
         {% for especie in especies %}
@@ -90,11 +103,10 @@
 
 </main>
 
-    <!-- PAGINAÇÃO -->
     {% if especies.paginator.num_pages > 1 %}
 
         <div class="paginacao-container">
-
+            
             <div class="paginacao-info">
                 Página <strong>{{ especies.number }}</strong>
                 de <strong>{{ especies.paginator.num_pages }}</strong>
